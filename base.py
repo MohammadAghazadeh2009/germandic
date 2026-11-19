@@ -34,3 +34,11 @@ class WordsList():
             for word in self.words:
                 writer.writerow(word.to_list())
 
+    def load_words(self):
+        try:
+            with open(self.filename, "r", encoding='utf-8') as file:
+                reader = csv.reader(file)
+                self.words = [Word.from_list(row) for row in reader]
+        except FileNotFoundError:
+            self.words = []
+
