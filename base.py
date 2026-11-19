@@ -28,3 +28,9 @@ class WordsList():
             for i, word in enumerate(self.words, 1):
                 print(f"//{i}//==>> {word.word} || {word.meaning} || {word.example} || {word.level}")
 
+    def save_words(self):
+        with open(self.filename, 'w', newline='') as file:
+            writer = csv.writer(file)
+            for word in self.words:
+                writer.writerow(word.to_list())
+
