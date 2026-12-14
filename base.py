@@ -42,3 +42,9 @@ class WordsList():
         except FileNotFoundError:
             self.words = []
 
+def show_menu():
+    print("1 == > add")
+    print("2 == > remove")
+    print("3 == > show list")
+    print("4 == > breake")
+
